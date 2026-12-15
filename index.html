@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rakesh Krishna Murthy - Professional Portfolio</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 0;
+            background-color: #ffffff;
+            @bottom-right {
+                content: counter(page);
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-size: 8pt;
+                color: #8c9ba5;
+            }
+            @bottom-left {
+                content: "Rakesh Krishna Murthy • Electrical Engineering Portfolio";
+                font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+                font-size: 8pt;
+                color: #8c9ba5;
+            }
+        }
+        
+        body { background-color: #f4f6f9;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #2c3e50;
+            line-height: 1.5;
+            font-size: 10pt;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        /* Cover Banner / Header Section */
+        .header-container {
+            margin: 0; padding: 50px 40px 40px 40px;
+            
+            background: linear-gradient(135deg, #1e3a5f 0%, #0f2038 100%);
+            color: #ffffff;
+            border-bottom: 5px solid #3498db;
+        }
+
+        .header-name {
+            font-size: 24pt;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin: 0 0 6px 0;
+            text-transform: uppercase;
+        }
+
+        .header-title {
+            font-size: 13pt;
+            font-weight: 300;
+            color: #3498db;
+            margin: 0 0 15px 0;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .contact-grid {
+            display: table;
+            width: 100%;
+            margin-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 12px;
+        }
+
+        .contact-cell {
+            display: table-cell;
+            font-size: 8.5pt;
+            color: #d1d8e0;
+            width: 33.33%;
+        }
+        
+        .contact-cell strong {
+            color: #ffffff;
+        }
+
+        /* Section Styling */
+        h2 {
+            font-size: 13pt;
+            font-weight: 700;
+            color: #1e3a5f;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin: 22px 0 12px 0;
+            padding-bottom: 5px;
+            border-bottom: 2px solid #eaeded;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 11pt;
+            font-weight: 700;
+            color: #2c3e50;
+            margin: 0 0 4px 0;
+            page-break-after: avoid;
+        }
+
+        .section-desc {
+            font-style: italic;
+            color: #7f8c8d;
+            margin-bottom: 12px;
+            font-size: 9.5pt;
+        }
+
+        /* Grid Layouts via Tables for WeasyPrint compatibility */
+        .layout-table {
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        @media (max-width: 768px) {
+            .layout-table { flex-direction: column; }
+        }
+        .disabled-layout-table {
+            display: table;
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        
+
+        .left-col {
+            display: block;
+            width: 100%;
+            margin-bottom: 30px;
+            display: table-cell;
+            width: 68%;
+            vertical-align: top;
+            padding-right: 20px;
+        }
+
+        .right-col {
+            display: block;
+            width: 100%;
+            background-color: #f8f9fa;
+            padding: 25px;
+            display: table-cell;
+            width: 32%;
+            vertical-align: top;
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            border-left: 3px solid #3498db;
+        }
+
+        /* Technical Showcase Blocks */
+        .skills-category {
+            margin-bottom: 12px;
+        }
+
+        .skills-category-title {
+            font-weight: bold;
+            font-size: 9pt;
+            color: #1e3a5f;
+            text-transform: uppercase;
+            margin-bottom: 3px;
+        }
+
+        .skills-tags {
+            font-size: 9pt;
+            color: #4b5563;
+        }
+
+        /* Project Cards */
+        
+        .project-card {
+            background-color: #ffffff;
+            border: 1px solid #eef2f5;
+            border-left: 4px solid #1e3a5f;
+            padding: 16px;
+            margin-bottom: 16px;
+            border-radius: 0 8px 8px 0;
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-left-color: #3498db;
+        }
+        .exp-item {
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed #e5e7eb;
+        }
+        .exp-item:last-child { border-bottom: none; }
+
+
+        .project-header {
+            display: table;
+            width: 100%;
+            margin-bottom: 6px;
+        }
+
+        .project-title {
+            display: table-cell;
+            font-weight: 700;
+            font-size: 10.5pt;
+            color: #1e3a5f;
+        }
+
+        .project-date {
+            display: table-cell;
+            text-align: right;
+            font-size: 9pt;
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .project-bullets {
+            margin: 6px 0 0 0;
+            padding-left: 16px;
+            font-size: 9.5pt;
+            color: #34495e;
+        }
+
+        .project-bullets li {
+            margin-bottom: 4px;
+        }
+
+        .tech-badge-container {
+            margin-top: 6px;
+        }
+
+        .tech-badge {
+            display: inline-block;
+            background-color: #eef4f8;
+            color: #1e3a5f;
+            font-size: 8pt;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 3px;
+            margin-right: 4px;
+            margin-top: 2px;
+        }
+
+        /* Experience Elements */
+        .exp-item {
+            margin-bottom: 16px;
+            page-break-inside: avoid;
+        }
+
+        .exp-header {
+            display: table;
+            width: 100%;
+        }
+
+        .exp-company {
+            font-size: 11pt;
+            font-weight: 700;
+            color: #1e3a5f;
+        }
+
+        .exp-location-date {
+            text-align: right;
+            font-size: 9pt;
+            color: #7f8c8d;
+        }
+
+        .exp-role {
+            font-weight: 600;
+            color: #e67e22;
+            font-size: 9.5pt;
+            margin: 2px 0 6px 0;
+        }
+
+        /* Education Layout */
+        .edu-item {
+            margin-bottom: 12px;
+            page-break-inside: avoid;
+        }
+
+        /* Math styling class */
+        .math {
+            font-family: 'Times New Roman', serif;
+            font-style: italic;
+            font-weight: bold;
+            color: #111111;
+        }
+
+    </style>
+</head>
+
+<body>
+<div style="max-width: 1050px; margin: 40px auto; background: #ffffff; box-shadow: 0 12px 40px rgba(0,0,0,0.08); border-radius: 12px; overflow: hidden;">
+
+    <!-- Header Banner -->
+    <div class="header-container">
+        <div class="header-name">Rakesh Krishna Murthy</div>
+        <div class="header-title">Electrical Engineer &bull; Power Systems &amp; Substation Automation</div>
+        
+        <div class="contact-grid">
+            <div class="layout-row">
+                <div class="contact-cell"><strong>Email:</strong> gowdarakesh689@gmail.com</div>
+                <div class="contact-cell"><strong>Phone:</strong> +91 8105697895</div>
+                <div class="contact-cell"><strong>LinkedIn:</strong> linkedin.com/in/rakesh-krishnamurthy-a6a90a1b3</div>
+            </div>
+            <div class="layout-row">
+                <div class="contact-cell" style="padding-top: 4px;"><strong>Location:</strong> Bengaluru, India (Open to Relocation)</div>
+                <div class="contact-cell" style="padding-top: 4px;">&nbsp;</div>
+                <div class="contact-cell" style="padding-top: 4px;">&nbsp;</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout Grid -->
+    <div class="layout-table" style="padding: 20px 40px 0 40px;">
+        <div class="layout-row">
+            
+            <!-- Left Column: Core Portfolio Projects & Experience -->
+            <div class="left-col">
+                
+                <h2>Executive Summary</h2>
+                <p style="margin-top: 0; text-align: justify; font-size: 9.5pt; color: #34495e;">
+                    Result-oriented Graduate Electrical Engineer with a Master’s degree specializing in power systems analysis, substation protection, and industrial automation. Proven track record in conducting detailed load flow, short-circuit, and protection coordination studies using industry-standard platforms including ETAP, PSCAD, and PowerWorld Simulator. Hands-on expertise executing complex high-voltage/extra-high-voltage (HV/EHV) protection schemes utilizing Schweitzer Engineering Laboratories (SEL) relays and programming robust industrial control environments.
+                </p>
+
+                <h2>Engineering Project Portfolio</h2>
+                <div class="section-desc">Selected technical projects demonstrating design, simulation, and hardware validation validation expertise:</div>
+
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="layout-row">
+                            <div class="project-title">Design of EHV Transmission Line Protection</div>
+                            <div class="project-date">Jan – May 2025</div>
+                        </div>
+                    </div>
+                    <ul class="project-bullets">
+                        <li>Engineered a comprehensive Directional Comparison Blocking (DCB) protection scheme tailored for a high-voltage 345kV transmission grid topology.</li>
+                        <li>Configured and fine-tuned advanced numerical protection elements including Phase Distance (<span class="math">21</span>), Directional Overcurrent (<span class="math">67</span>), and dynamic Load Encroachment blinders.</li>
+                        <li>Validated scheme real-time performance and transient state response via fault loop simulations using a physical MANTA hardware test set.</li>
+                    </ul>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge">SEL 411L</span>
+                        <span class="tech-badge">MANTA Test Set</span>
+                        <span class="tech-badge">EHV Systems</span>
+                        <span class="tech-badge">Protection Coordination</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="layout-row">
+                            <div class="project-title">Auto Transformer Protection Scheme Design</div>
+                            <div class="project-date">Mar – May 2025</div>
+                        </div>
+                    </div>
+                    <ul class="project-bullets">
+                        <li>Calculated, modeled, and implemented sensitive differential protection (<span class="math">87</span>) dual-slope restraint curves for a critical 138kV/72kV auto-transformer unit.</li>
+                        <li>Conducted intensive analysis of severe through-fault currents, CT saturation constraints, and internal winding faults to guarantee absolute relay stability during extreme grid transients.</li>
+                    </ul>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge">SEL 487E</span>
+                        <span class="tech-badge">Differential Protection (87)</span>
+                        <span class="tech-badge">Substation Design</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="layout-row">
+                            <div class="project-title">Power Flow and Grid Contingency Analysis</div>
+                            <div class="project-date">Aug – Dec 2024</div>
+                        </div>
+                    </div>
+                    <ul class="project-bullets">
+                        <li>Modeled a major regional substation expansion asset within PowerWorld Simulator to securely integrate a new 75 MW heavy industrial load point.</li>
+                        <li>Executed systematic <span class="math">N-1</span> and <span class="math">N-2</span> contingency evaluations and localized short-circuit analysis to optimize grid resilience profiles and avoid cascading failures.</li>
+                    </ul>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge">PowerWorld Simulator</span>
+                        <span class="tech-badge">Contingency Analysis</span>
+                        <span class="tech-badge">Grid Planning</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="layout-row">
+                            <div class="project-title">Distribution Feeder Automation & Protection</div>
+                            <div class="project-date">Mar – May 2025</div>
+                        </div>
+                    </div>
+                    <ul class="project-bullets">
+                        <li>Designed an automated fuse-saving auto-reclosing coordination scheme optimized for a 13.8kV radial utility distribution feeder network.</li>
+                        <li>Programmed custom control logic for Time Overcurrent (<span class="math">51</span>), Automatic Reclosing (<span class="math">79</span>), and intelligent Under-frequency/Under-voltage Load Shedding (<span class="math">27/81</span>).</li>
+                    </ul>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge">SEL 451</span>
+                        <span class="tech-badge">Distribution Automation</span>
+                        <span class="tech-badge">Load Shedding Logic</span>
+                    </div>
+                </div>
+
+                <!-- Project 5 -->
+                <div class="project-card">
+                    <div class="project-header">
+                        <div class="layout-row">
+                            <div class="project-title">Industrial Automated Conveyor System</div>
+                            <div class="project-date">Jan – Apr 2025</div>
+                        </div>
+                    </div>
+                    <ul class="project-bullets">
+                        <li>Developed structured industrial Ladder Logic control routines using Allen-Bradley RSLogix 5000 environments.</li>
+                        <li>Designed rich, interactive HMI operational dashboards via FactoryTalk View and integrated VFD parameters over field networks for high-precision motor control applications.</li>
+                    </ul>
+                    <div class="tech-badge-container">
+                        <span class="tech-badge">RSLogix 5000</span>
+                        <span class="tech-badge">FactoryTalk View</span>
+                        <span class="tech-badge">VFD Integration</span>
+                        <span class="tech-badge">PLC/SCADA</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right Column: Skills, Education, Certifications -->
+            <div class="right-col">
+                
+                <h3 style="color: #1e3a5f; border-bottom: 2px solid #1e3a5f; padding-bottom: 4px; margin-bottom: 12px; text-transform: uppercase; font-size: 10pt;">Technical Expertise</h3>
+                
+                <div class="skills-category">
+                    <div class="skills-category-title">Power Analysis</div>
+                    <div class="skills-tags">Load Flow, Short Circuit, Arc Flash, Protection Coordination (87, 51, 21, 67), Cable Sizing, Substation LV/MV/HV Distribution design.</div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-category-title">Simulation Software</div>
+                    <div class="skills-tags">ETAP, PSCAD, PowerWorld Simulator, MATLAB/Simulink, AutoCAD Electrical.</div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-category-title">Substation Hardware</div>
+                    <div class="skills-tags">SEL Relays (487E, 451, 411L), MANTA Digital Test Sets, Industrial Oscilloscopes, Advanced Multimeters.</div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-category-title">Automation & Control</div>
+                    <div class="skills-tags">PLC Programming (Allen-Bradley RSLogix 5000), SCADA/HMI (FactoryTalk View), I/O Matrix Testing, VFD Integration.</div>
+                </div>
+
+                <div class="skills-category">
+                    <div class="skills-category-title">Codes & Standards</div>
+                    <div class="skills-tags">IEEE, IEC, NEC, DEWA/ADDC regulations, Indian Electricity Rules.</div>
+                </div>
+
+                <h3 style="color: #1e3a5f; border-bottom: 2px solid #1e3a5f; padding-bottom: 4px; margin-top: 25px; margin-bottom: 12px; text-transform: uppercase; font-size: 10pt;">Education</h3>
+                
+                <div class="edu-item">
+                    <div style="font-weight: bold; color: #1e3a5f; font-size: 9.5pt;">Master of Science in Electrical Engineering</div>
+                    <div style="font-size: 9pt; color: #2c3e50;">Cleveland State University, USA</div>
+                    <div style="font-size: 8.5pt; color: #7f8c8d;">Graduated: May 2025 | GPA: 3.4 / 4.0</div>
+                    <div style="font-size: 8.5pt; font-style: italic; color: #555; margin-top: 2px;">Focus: Power Systems, Substation Protection, Power Electronics</div>
+                </div>
+
+                <div class="edu-item" style="margin-top: 12px;">
+                    <div style="font-weight: bold; color: #1e3a5f; font-size: 9.5pt;">Bachelor of Engineering in ECE</div>
+                    <div style="font-size: 9pt; color: #2c3e50;">SDM Institute of Technology, India</div>
+                    <div style="font-size: 8.5pt; color: #7f8c8d;">Graduated: 2021</div>
+                </div>
+
+                <h3 style="color: #1e3a5f; border-bottom: 2px solid #1e3a5f; padding-bottom: 4px; margin-top: 25px; margin-bottom: 12px; text-transform: uppercase; font-size: 10pt;">Certifications</h3>
+                <ul style="margin: 0; padding-left: 14px; font-size: 8.5pt; color: #34495e;">
+                    <li style="margin-bottom: 4px;"><strong>Embedded System Design</strong><br>Texas Instruments India Program</li>
+                    <li style="margin-bottom: 4px;"><strong>Introduction to FreeRTOS &amp; Task Management</strong></li>
+                    <li style="margin-bottom: 4px;"><strong>C Programming for Embedded Applications</strong></li>
+                    <li style="margin-bottom: 4px;"><strong>Java Full Stack Development</strong> &bull; JSpiders</li>
+                    <li style="margin-bottom: 4px;"><strong>Data Center Power Distribution</strong> &bull; Top Skill</li>
+                    <li style="margin-bottom: 4px;"><strong>Python Object-Oriented Programming</strong></li>
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Professional Experience Section (Flows cleanly) -->
+    <h2>Professional Engineering Experience</h2>
+    
+    <div class="exp-item">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px;">
+            
+                <div class="exp-company" style="font-size: 12pt; font-weight: 700; color: #1e3a5f;">Andrew Humphrey Engineering, LLC</div>
+                <div class="exp-location-date" style="text-align: right; font-size: 10pt; color: #7f8c8d;">Golden, Colorado, USA</div>
+            
+            
+                <div class="exp-role" style="font-weight: 600; color: #e67e22; font-size: 10.5pt;">Electrical Engineer</div>
+                <div class="exp-location-date" style="text-align: right; font-size: 10pt; color: #7f8c8d;">Sept 2025 – Dec 2025</div>
+            
+        </div>
+        <ul style="margin: 4px 0 0 0; padding-left: 16px; font-size: 9.5pt; color: #34495e;">
+            <li>Supported heavy-duty transmission and distribution (T&amp;D) utility upgrade initiatives by executing high-precision power system baseline studies.</li>
+            <li>Utilized advanced ETAP and PSCAD software environments to perform transient power stability evaluations, short circuit analysis, and structural infrastructure safety compliance reviews.</li>
+            <li>Collaborated actively within multi-disciplinary engineering cohorts to align complex project document packages with rigorous North American utility criteria and local regulations.</li>
+        </ul>
+    </div>
+
+    <div class="exp-item">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px;">
+            
+                <div class="exp-company" style="font-size: 12pt; font-weight: 700; color: #1e3a5f;">Hanumanth Electricals</div>
+                <div class="exp-location-date" style="text-align: right; font-size: 10pt; color: #7f8c8d;">Bengaluru, Karnataka, India</div>
+            
+            
+                <div class="exp-role" style="font-weight: 600; color: #e67e22; font-size: 10.5pt;">Electrical Project Engineer – Infrastructure Systems</div>
+                <div class="exp-location-date" style="text-align: right; font-size: 10pt; color: #7f8c8d;">Aug 2021 – July 2023</div>
+            
+        </div>
+        <ul style="margin: 4px 0 0 0; padding-left: 16px; font-size: 9.5pt; color: #34495e;">
+            <li>Coordinated medium-voltage (MV) and low-voltage (LV) site power distribution network design and physical installation workflows across multi-tier commercial complexes.</li>
+            <li>Drafted extensive engineering schematic diagrams, single-line diagrams (SLDs), physical equipment placement layouts, and detailed cable schedules using AutoCAD Electrical.</li>
+            <li>Enforced strict compliance field audits aligned with Indian Electricity Rules and national building codes, minimizing critical site safety anomalies or equipment operational hazards.</li>
+            <li>Spearheaded demand-side energy conservation management initiatives and power factor corrections, delivering verified reductions of up to 15% in operational utility expenditures for major commercial tenants.</li>
+        </ul>
+    </div>
+
+    <div class="exp-item">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px;">
+            
+                <div class="exp-company" style="font-size: 12pt; font-weight: 700; color: #1e3a5f;">V Software Consulting</div>
+                <div class="exp-location-date" style="text-align: right; font-size: 10pt; color: #7f8c8d;">Bengaluru, India</div>
+            
+            
+                <div class="exp-role" style="font-weight: 600; color: #e67e22; font-size: 10.5pt;">Software Trainee / Systems Tester</div>
+                <div class="exp-location-date" style="text-align: right; font-size: 10pt; color: #7f8c8d;">Aug 2022 – Mar 2023</div>
+            
+        </div>
+        <ul style="margin: 4px 0 0 0; padding-left: 16px; font-size: 9.5pt; color: #34495e;">
+            <li>Developed structured analytical debugging procedures and hardware-software code logic validation protocols within an Agile team layout to guarantee cross-platform industrial systems integration reliability.</li>
+        </ul>
+    </div>
+
+</div>
+<div style="text-align: center; margin-bottom: 40px; font-size: 9pt; color: #7f8c8d;">&copy; 2026 Rakesh Krishna Murthy. All Rights Reserved.</div>
+</body>
+</html>
